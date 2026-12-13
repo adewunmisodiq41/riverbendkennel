@@ -15,7 +15,7 @@ export default async function AdminAnnouncementsPage() {
       </div>
 
       {announcements.length === 0 ? (
-        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/60">
+        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/70">
           Nothing posted yet.{" "}
           <Link href="/admin/announcements/new" className="text-brass hover:text-brasslight">
             Write your first one
@@ -28,14 +28,14 @@ export default async function AdminAnnouncementsPage() {
             <li key={a.id} className="flex items-center justify-between px-6 py-4">
               <div>
                 <p className="font-medium text-ink">{a.title}</p>
-                <p className="text-sm text-ink/50">{a.isPublished ? "Published" : "Draft"}</p>
+                <p className="text-sm text-ink/70">{a.isPublished ? "Published" : "Draft"}</p>
               </div>
               <div className="flex items-center gap-4 text-sm">
                 <Link href={`/admin/announcements/${a.id}/edit`} className="text-brass hover:text-brasslight">
                   Edit
                 </Link>
                 <form action={deleteAnnouncement.bind(null, a.id)}>
-                  <button type="submit" className="text-ink/40 hover:text-red-600">
+                  <button type="submit" className="text-ink/70 hover:text-red-600">
                     Delete
                   </button>
                 </form>

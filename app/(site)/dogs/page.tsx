@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
-import { formatPrice, formatAge } from "@/lib/format";
+import { formatPrice, formatAge, tidyCase, formatAgeLong, altOr } from "@/lib/format";
 import type { DogGender, DogStatus, Prisma } from "@prisma/client";
 
 export const metadata = { title: "Dogs for sale" };
@@ -43,7 +43,7 @@ export default async function DogsPage({ searchParams }: { searchParams: SearchP
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="font-display text-4xl text-ink">Dogs for sale</h1>
-      <p className="mt-2 max-w-prose text-ink/60">
+      <p className="mt-2 max-w-prose text-ink/70">
         Every dog below is raised in our home and health-tested before going to a new family.
       </p>
 
@@ -82,7 +82,7 @@ export default async function DogsPage({ searchParams }: { searchParams: SearchP
       </form>
 
       {dogs.length === 0 ? (
-        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/50">
+        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/70">
           No dogs match those filters right now — try widening your search, or{" "}
           <Link href="/contact" className="text-brass hover:text-brasslight">
             get in touch
@@ -92,30 +92,30 @@ export default async function DogsPage({ searchParams }: { searchParams: SearchP
       ) : (
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {dogs.map((dog) => (
-            <Link key={dog.id} href={`/dogs/${dog.slug}`} className="group border-t-2 border-brass pt-4">
+            <Link key={dog.id} href={`/dogs/${dog.slug}`} className="group pt-4">
               <div className="relative aspect-[4/3] overflow-hidden bg-paperdim">
                 {dog.images[0] ? (
                   <Image
                     src={dog.images[0].url}
-                    alt={dog.images[0].altText ?? dog.name}
+                    alt={altOr(dog.images[0].altText, `${tidyCase(dog.name)}, ${tidyCase(dog.breed)}`)}
                     width={480}
                     height={360}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-sm text-ink/30">
+                  <div className="flex h-full items-center justify-center text-sm text-ink/70">
                     Photo coming soon
                   </div>
                 )}
                 {dog.status !== "AVAILABLE" && (
-                  <span className="absolute left-3 top-3 bg-ink/85 px-2 py-1 text-xs uppercase tracking-wide text-paper">
+                  <span className="absolute left-3 top-3 bg-ink/85 px-2 py-1 text-sm font-bold text-paper">
                     {dog.status === "SOLD" ? "Sold" : "Reserved"}
                   </span>
                 )}
               </div>
-              <p className="mt-4 font-display text-lg text-ink">{dog.name}</p>
-              <p className="text-sm text-ink/60">
-                {dog.breed} · {dog.gender === "MALE" ? "Male" : "Female"} · {formatAge(dog.birthDate)}
+              <p className="mt-4 font-display text-lg text-ink">{tidyCase(dog.name)}</p>
+              <p className="text-sm text-ink/70">
+                {tidyCase(dog.breed)}, {dog.gender === "MALE" ? "male" : "female"}, {formatAgeLong(dog.birthDate)}
               </p>
               <p className="mt-1 text-sm font-medium text-brass">{formatPrice(dog.priceCents)}</p>
             </Link>

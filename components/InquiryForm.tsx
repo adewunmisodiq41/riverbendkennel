@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Field, inputClass, submitClass } from "@/components/Field";
 
 export default function InquiryForm({
   type,
@@ -34,60 +35,80 @@ export default function InquiryForm({
 
   if (status === "done") {
     return (
-      <div className="border border-brass/40 bg-brass/10 p-6 text-sm text-ink">
-        Thanks, {form.name.split(" ")[0] || "there"} — we've received your message about {subjectLabel}{" "}
-        and will get back to you within a day or two.
+      <div role="status" className="bg-surface p-6 text-text">
+        Thanks, {form.name.split(" ")[0] || "there"}. We’ve got your message about {subjectLabel} and will
+        reply within two days.
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <input
-          type="text"
-          required
-          placeholder="Your name"
-          value={form.name}
-          onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-          className={inputClass}
-        />
-        <input
-          type="email"
-          required
-          placeholder="Email"
-          value={form.email}
-          onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-          className={inputClass}
-        />
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label="Your name">
+          {(id) => (
+            <input
+              id={id}
+              type="text"
+              required
+              autoComplete="name"
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+              className={inputClass}
+            />
+          )}
+        </Field>
+        <Field label="Email">
+          {(id) => (
+            <input
+              id={id}
+              type="email"
+              required
+              autoComplete="email"
+              inputMode="email"
+              placeholder="name@example.com"
+              value={form.email}
+              onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+              className={inputClass}
+            />
+          )}
+        </Field>
       </div>
-      <input
-        type="tel"
-        placeholder="Phone (optional)"
-        value={form.phone}
-        onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-        className={inputClass}
-      />
-      <textarea
-        required
-        rows={4}
-        placeholder={`I'm interested in ${subjectLabel}…`}
-        value={form.message}
-        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-        className={inputClass}
-      />
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="bg-pine px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-ink disabled:opacity-60"
-      >
-        {status === "sending" ? "Sending…" : "Send inquiry"}
+      <Field label="Phone" optional>
+        {(id) => (
+          <input
+            id={id}
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            value={form.phone}
+            onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+            className={inputClass}
+          />
+        )}
+      </Field>
+      <Field label="Message">
+        {(id) => (
+          <textarea
+            id={id}
+            required
+            rows={5}
+            placeholder={`I’m interested in ${subjectLabel}…`}
+            value={form.message}
+            onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+            className={inputClass}
+          />
+        )}
+      </Field>
+      <button type="submit" disabled={status === "sending"} className={submitClass}>
+        {status === "sending" ? "Sending…" : "Send message"}
       </button>
       {status === "error" && (
-        <p className="text-sm text-red-600">Something went wrong — please try again.</p>
+        <p role="alert" className="text-sm font-bold text-red-700">
+          Your message didn’t send. Check your connection and try again; what you typed is still here.
+        </p>
       )}
     </form>
   );
 }
 
-const inputClass = "w-full border border-mist bg-white px-4 py-2.5 text-sm text-ink focus:border-brass";

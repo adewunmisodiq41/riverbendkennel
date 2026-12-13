@@ -32,10 +32,10 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
       </Link>
 
       {post.category && (
-        <p className="mt-4 text-xs uppercase tracking-wide text-brass">{post.category.name}</p>
+        <p className="mt-4 text-text/70">Filed under {post.category.name}</p>
       )}
       <h1 className="mt-2 font-display text-4xl text-ink">{post.title}</h1>
-      <p className="mt-2 text-sm text-ink/50">{formatDate(post.publishedAt)}</p>
+      <p className="mt-2 text-sm text-ink/70">{formatDate(post.publishedAt)}</p>
 
       {post.coverImage && (
         <div className="mt-6 aspect-[16/9] overflow-hidden bg-paperdim">

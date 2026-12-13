@@ -20,7 +20,7 @@ export default async function AdminStudsPage() {
       </div>
 
       {studs.length === 0 ? (
-        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/60">
+        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/70">
           No studs yet.{" "}
           <Link href="/admin/studs/new" className="text-brass hover:text-brasslight">
             Add your first one
@@ -30,7 +30,7 @@ export default async function AdminStudsPage() {
       ) : (
         <div className="mt-8 overflow-x-auto bg-paper">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="border-b border-mist text-ink/50">
+            <thead className="border-b border-mist text-ink/70">
               <tr>
                 <th className="py-3 pl-4">Stud</th>
                 <th className="py-3">Breed</th>
@@ -64,7 +64,7 @@ export default async function AdminStudsPage() {
                         Edit
                       </Link>
                       <form action={deleteStud.bind(null, stud.id)}>
-                        <button type="submit" className="text-ink/40 hover:text-red-600">
+                        <button type="submit" className="text-ink/70 hover:text-red-600">
                           Delete
                         </button>
                       </form>

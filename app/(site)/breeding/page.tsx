@@ -31,13 +31,13 @@ export default async function BreedingPage() {
   return (
     <section className="mx-auto max-w-4xl px-6 py-16">
       <h1 className="font-display text-4xl text-ink">Breeding services</h1>
-      <p className="mt-3 max-w-prose text-ink/60">
+      <p className="mt-3 max-w-prose text-ink/70">
         We plan a limited number of litters each year, choosing pairs for health clearances,
         temperament, and structure — not a calendar.
       </p>
 
       {programs.length === 0 ? (
-        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/50">
+        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/70">
           Details on our current breeding program are being finalized —{" "}
           <Link href="/contact" className="text-brass hover:text-brasslight">
             reach out
@@ -50,17 +50,17 @@ export default async function BreedingPage() {
             const sire = pairLabel(program.sireId);
             const dam = pairLabel(program.damId);
             return (
-              <article key={program.id} className="border-t-2 border-brass pt-6">
+              <article key={program.id} className=" pt-6">
                 <div className="flex items-center gap-3">
                   <h2 className="font-display text-2xl text-ink">{program.title}</h2>
                   {program.isFeatured && (
-                    <span className="bg-brass/15 px-2 py-1 text-xs uppercase tracking-wide text-brass">
+                    <span className="bg-surface px-2 py-1 text-sm font-bold text-text">
                       Featured
                     </span>
                   )}
                 </div>
                 {(sire || dam) && (
-                  <p className="mt-1 text-sm text-ink/60">
+                  <p className="mt-1 text-sm text-ink/70">
                     {sire && (
                       <Link href={sire.href} className="hover:text-brass">
                         {sire.name}
@@ -84,7 +84,7 @@ export default async function BreedingPage() {
 
       <div className="mx-auto mt-16 max-w-xl border-t border-mist pt-10">
         <h2 className="font-display text-2xl text-ink">Ask about breeding services</h2>
-        <p className="mt-2 text-sm text-ink/60">
+        <p className="mt-2 text-sm text-ink/70">
           Tell us what you're looking for and we'll let you know how our program fits.
         </p>
         <div className="mt-6">

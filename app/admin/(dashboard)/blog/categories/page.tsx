@@ -24,16 +24,16 @@ export default async function AdminBlogCategoriesPage() {
       </form>
 
       {categories.length === 0 ? (
-        <p className="mt-8 text-sm text-ink/50">No categories yet.</p>
+        <p className="mt-8 text-sm text-ink/70">No categories yet.</p>
       ) : (
         <ul className="mt-8 max-w-md divide-y divide-mist bg-paper">
           {categories.map((c) => (
             <li key={c.id} className="flex items-center justify-between px-6 py-3 text-sm">
               <span className="text-ink">
-                {c.name} <span className="text-ink/40">({c._count.posts})</span>
+                {c.name} <span className="text-ink/70">({c._count.posts})</span>
               </span>
               <form action={deleteCategory.bind(null, c.id)}>
-                <button type="submit" className="text-ink/40 hover:text-red-600">
+                <button type="submit" className="text-ink/70 hover:text-red-600">
                   Delete
                 </button>
               </form>

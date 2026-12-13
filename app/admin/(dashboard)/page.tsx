@@ -33,7 +33,7 @@ export default async function AdminOverviewPage() {
   return (
     <div>
       <h1 className="font-display text-3xl text-ink">Overview</h1>
-      <p className="mt-1 text-sm text-ink/60">A snapshot of what needs attention.</p>
+      <p className="mt-1 text-sm text-ink/70">A snapshot of what needs attention.</p>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => (
@@ -43,7 +43,7 @@ export default async function AdminOverviewPage() {
             className="border-t-2 border-brass bg-paper p-6 transition-colors hover:bg-white"
           >
             <p className="font-display text-3xl text-ink">{stat.value}</p>
-            <p className="mt-1 text-sm text-ink/60">{stat.label}</p>
+            <p className="mt-1 text-sm text-ink/70">{stat.label}</p>
           </Link>
         ))}
       </div>

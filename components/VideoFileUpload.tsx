@@ -179,7 +179,7 @@ export default function VideoFileUpload({
           {!busy && !url && (
             <>
               <p className="text-ink/70">Drag a video here, or click to browse</p>
-              <p className="mt-1 text-xs text-ink/40">MP4, WebM, or MOV — up to 500MB</p>
+              <p className="mt-1 text-xs text-ink/70">MP4, WebM, or MOV — up to 500MB</p>
             </>
           )}
           <input
@@ -206,7 +206,7 @@ export default function VideoFileUpload({
             {thumbnailUrl ? (
               <Image src={thumbnailUrl} alt="" width={128} height={80} className="h-full w-full object-cover" />
             ) : (
-              <span className="text-xs text-ink/40">No thumbnail yet</span>
+              <span className="text-xs text-ink/70">No thumbnail yet</span>
             )}
           </div>
           <button

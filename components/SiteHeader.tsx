@@ -2,49 +2,59 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
+// Seven places, sentence case. Announcements and the blog live in the footer.
 const NAV_LINKS = [
-  { href: "/dogs", label: "Dogs for Sale" },
-  { href: "/studs", label: "Available Studs" },
-  { href: "/breeding", label: "Breeding Services" },
-  { href: "/litters", label: "Upcoming Litters" },
-  { href: "/pedigree", label: "Pedigree" },
-  { href: "/announcements", label: "Announcements" },
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About Us" },
+  { href: "/dogs", label: "Dogs for sale" },
+  { href: "/studs", label: "Studs" },
+  { href: "/litters", label: "Litters" },
+  { href: "/breeding", label: "Breeding" },
+  { href: "/pedigree", label: "Pedigrees" },
+  { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" }
 ];
 
 export default function SiteHeader({ siteName, logoUrl }: { siteName: string; logoUrl?: string | null }) {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-mist bg-paper/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="flex items-center gap-2 font-display text-xl font-medium text-ink">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3">
+        <Link href="/" className="flex min-h-11 items-center gap-3 font-display text-xl font-semibold text-text">
           {logoUrl && (
-            <Image src={logoUrl} alt={siteName} width={32} height={32} className="h-8 w-8 object-contain" />
+            <Image src={logoUrl} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
           )}
           {siteName}
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm text-ink/80 transition-colors hover:text-brass"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  className="inline-flex min-h-11 items-center whitespace-nowrap px-3 text-text/80 underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors duration-200 hover:text-text hover:decoration-line-strong aria-[current=page]:font-bold aria-[current=page]:text-text aria-[current=page]:decoration-accent"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
         <button
-          className="text-sm text-ink lg:hidden"
+          type="button"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center border border-line-strong px-4 font-bold text-text transition-colors duration-200 hover:bg-surface lg:hidden"
           aria-expanded={open}
-          aria-label="Toggle menu"
+          aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "Close" : "Menu"}
@@ -52,14 +62,14 @@ export default function SiteHeader({ siteName, logoUrl }: { siteName: string; lo
       </div>
 
       {open && (
-        <nav className="border-t border-mist bg-paper px-6 py-4 lg:hidden">
-          <ul className="flex flex-col gap-4">
+        <nav id="mobile-nav" aria-label="Main" className="border-t border-line bg-bg px-6 pb-4 lg:hidden">
+          <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-ink/80 hover:text-brass"
-                  onClick={() => setOpen(false)}
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  className="flex min-h-12 items-center text-lg text-text aria-[current=page]:font-bold"
                 >
                   {link.label}
                 </Link>

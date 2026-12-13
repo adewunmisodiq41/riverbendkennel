@@ -7,7 +7,7 @@ export default async function AdminBrandingPage() {
   return (
     <div>
       <h1 className="font-display text-3xl text-ink">Branding</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Your business name and logo, used across the site and as the browser tab icon.
       </p>
 

@@ -24,7 +24,7 @@ export default function AdminSidebar({ userName, siteName }: { userName?: string
     <aside className="flex w-64 shrink-0 flex-col bg-ink text-paper">
       <div className="px-6 py-6">
         <p className="font-display text-lg">{siteName}</p>
-        <p className="mt-0.5 text-xs uppercase tracking-wide text-paper/40">Admin</p>
+        <p className="mt-0.5 text-xs uppercase tracking-wide text-paper/70">Admin</p>
       </div>
 
       <nav className="flex-1 space-y-1 px-3">
@@ -40,7 +40,7 @@ export default function AdminSidebar({ userName, siteName }: { userName?: string
       </nav>
 
       <div className="flex items-center justify-between border-t border-paper/10 px-6 py-4">
-        <span className="truncate text-sm text-paper/60">{userName ?? "Admin"}</span>
+        <span className="truncate text-sm text-paper/70">{userName ?? "Admin"}</span>
         <SignOutButton />
       </div>
     </aside>

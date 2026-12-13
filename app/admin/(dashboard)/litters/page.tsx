@@ -26,7 +26,7 @@ export default async function AdminLittersPage() {
       </div>
 
       {litters.length === 0 ? (
-        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/60">
+        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/70">
           No litters yet.{" "}
           <Link href="/admin/litters/new" className="text-brass hover:text-brasslight">
             Add your first one
@@ -41,7 +41,7 @@ export default async function AdminLittersPage() {
                 <p className="font-medium text-ink">
                   {l.sireName} × {l.damName}
                 </p>
-                <p className="text-sm text-ink/50">
+                <p className="text-sm text-ink/70">
                   {l.breed} · {STATUS_LABEL[l.status]} · Expected {formatDate(l.expectedDate)} ·{" "}
                   {l._count.waitlist} on waitlist
                 </p>
@@ -51,7 +51,7 @@ export default async function AdminLittersPage() {
                   Edit
                 </Link>
                 <form action={deleteLitter.bind(null, l.id)}>
-                  <button type="submit" className="text-ink/40 hover:text-red-600">
+                  <button type="submit" className="text-ink/70 hover:text-red-600">
                     Delete
                   </button>
                 </form>

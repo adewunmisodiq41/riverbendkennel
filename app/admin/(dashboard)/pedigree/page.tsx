@@ -10,7 +10,7 @@ export default async function AdminPedigreeIndexPage() {
   return (
     <div>
       <h1 className="font-display text-3xl text-ink">Pedigrees</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Build a 3-generation pedigree chart for any dog or stud.
       </p>
 
@@ -45,7 +45,7 @@ function Row({ name, hasPedigree, href }: { name: string; hasPedigree: boolean; 
     <li className="flex items-center justify-between px-6 py-3 text-sm">
       <span className="text-ink">{name}</span>
       <div className="flex items-center gap-3">
-        <span className="text-ink/40">{hasPedigree ? "Pedigree set" : "No pedigree yet"}</span>
+        <span className="text-ink/70">{hasPedigree ? "Pedigree set" : "No pedigree yet"}</span>
         <Link href={href} className="text-brass hover:text-brasslight">
           {hasPedigree ? "Edit" : "Add"}
         </Link>
@@ -55,5 +55,5 @@ function Row({ name, hasPedigree, href }: { name: string; hasPedigree: boolean; 
 }
 
 function Empty() {
-  return <li className="px-6 py-6 text-center text-sm text-ink/40">None yet.</li>;
+  return <li className="px-6 py-6 text-center text-sm text-ink/70">None yet.</li>;
 }

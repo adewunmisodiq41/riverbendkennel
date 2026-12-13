@@ -1,4 +1,5 @@
 "use client";
+import { altOr } from "@/lib/format";
 
 import { useState } from "react";
 import Image from "next/image";
@@ -14,7 +15,7 @@ export default function PhotoGallery({
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[4/3] items-center justify-center bg-paperdim text-sm text-ink/40">
+      <div className="flex aspect-[4/3] items-center justify-center bg-paperdim text-sm text-ink/70">
         Photos coming soon
       </div>
     );
@@ -25,7 +26,7 @@ export default function PhotoGallery({
       <div className="aspect-[4/3] overflow-hidden bg-paperdim">
         <Image
           src={images[active].url}
-          alt={images[active].altText ?? alt}
+          alt={altOr(images[active].altText, alt)}
           width={800}
           height={600}
           className="h-full w-full object-cover"
@@ -45,7 +46,7 @@ export default function PhotoGallery({
             >
               <Image
                 src={img.url}
-                alt={img.altText ?? alt}
+                alt={altOr(img.altText, alt)}
                 width={64}
                 height={64}
                 className="h-full w-full object-cover"

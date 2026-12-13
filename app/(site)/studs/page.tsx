@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
-import { formatPrice, formatAge } from "@/lib/format";
+import { formatPrice, formatAge, tidyCase, formatAgeLong, altOr } from "@/lib/format";
 import type { Prisma } from "@prisma/client";
 
 export const metadata = { title: "Available studs" };
@@ -29,7 +29,7 @@ export default async function StudsPage({ searchParams }: { searchParams: Search
   return (
     <section className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="font-display text-4xl text-ink">Available studs</h1>
-      <p className="mt-2 max-w-prose text-ink/60">
+      <p className="mt-2 max-w-prose text-ink/70">
         Health-tested, titled where noted, and proven in past litters.
       </p>
 
@@ -55,7 +55,7 @@ export default async function StudsPage({ searchParams }: { searchParams: Search
       </form>
 
       {studs.length === 0 ? (
-        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/50">
+        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/70">
           No studs match those filters right now —{" "}
           <Link href="/contact" className="text-brass hover:text-brasslight">
             get in touch
@@ -65,30 +65,30 @@ export default async function StudsPage({ searchParams }: { searchParams: Search
       ) : (
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {studs.map((stud) => (
-            <Link key={stud.id} href={`/studs/${stud.slug}`} className="group border-t-2 border-brass pt-4">
+            <Link key={stud.id} href={`/studs/${stud.slug}`} className="group pt-4">
               <div className="relative aspect-[4/3] overflow-hidden bg-paperdim">
                 {stud.images[0] ? (
                   <Image
                     src={stud.images[0].url}
-                    alt={stud.images[0].altText ?? stud.name}
+                    alt={altOr(stud.images[0].altText, `${tidyCase(stud.name)}, ${tidyCase(stud.breed)}`)}
                     width={480}
                     height={360}
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-sm text-ink/30">
+                  <div className="flex h-full items-center justify-center text-sm text-ink/70">
                     Photo coming soon
                   </div>
                 )}
                 {!stud.isAvailable && (
-                  <span className="absolute left-3 top-3 bg-ink/85 px-2 py-1 text-xs uppercase tracking-wide text-paper">
+                  <span className="absolute left-3 top-3 bg-ink/85 px-2 py-1 text-sm font-bold text-paper">
                     Not available
                   </span>
                 )}
               </div>
-              <p className="mt-4 font-display text-lg text-ink">{stud.name}</p>
-              <p className="text-sm text-ink/60">
-                {stud.breed} · {formatAge(stud.birthDate)}
+              <p className="mt-4 font-display text-lg text-ink">{tidyCase(stud.name)}</p>
+              <p className="text-sm text-ink/70">
+                {tidyCase(stud.breed)}, {formatAgeLong(stud.birthDate)}
               </p>
               <p className="mt-1 text-sm font-medium text-brass">{formatPrice(stud.studFeeCents)}</p>
             </Link>

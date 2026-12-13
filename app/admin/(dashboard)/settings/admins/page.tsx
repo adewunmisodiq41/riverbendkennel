@@ -11,7 +11,7 @@ export default async function ManageAdminsPage() {
   return (
     <div>
       <h1 className="font-display text-3xl text-ink">Manage admins</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Everyone listed here can sign in and manage every part of the site.
       </p>
 
@@ -44,13 +44,13 @@ export default async function ManageAdminsPage() {
                   <p className="font-medium text-ink">
                     {admin.name} {isYou && <span className="ml-2 text-xs text-brass">You</span>}
                   </p>
-                  <p className="text-sm text-ink/50">
+                  <p className="text-sm text-ink/70">
                     {admin.email} · Added {formatDate(admin.createdAt)}
                   </p>
                 </div>
                 {!isYou && admins.length > 1 && (
                   <form action={deleteAdmin.bind(null, admin.id)}>
-                    <button type="submit" className="text-sm text-ink/40 hover:text-red-600">
+                    <button type="submit" className="text-sm text-ink/70 hover:text-red-600">
                       Remove
                     </button>
                   </form>
