@@ -7,7 +7,7 @@ export default async function AdminAboutPage() {
   return (
     <div>
       <h1 className="font-display text-3xl text-ink">About Us page</h1>
-      <p className="mt-1 text-sm text-ink/60">This is what visitors see on your public About Us page.</p>
+      <p className="mt-1 text-sm text-ink/70">This is what visitors see on your public About Us page.</p>
 
       <div className="mt-8 max-w-2xl bg-paper p-8">
         <form action={saveAboutPage} className="space-y-6">

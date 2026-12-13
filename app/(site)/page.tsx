@@ -3,10 +3,19 @@ import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { getSettings } from "@/lib/actions/settings";
 import { getHomepageContent } from "@/lib/actions/homepage";
-import { formatPrice, formatAge, formatDate } from "@/lib/format";
+import { formatPrice, formatAgeLong, formatDate, tidyCase } from "@/lib/format";
 import Button from "@/components/Button";
 import NewsletterForm from "@/components/NewsletterForm";
 import VideoShowcase from "@/components/VideoShowcase";
+
+type Listing = {
+  id: string;
+  slug: string;
+  name: string;
+  breed: string;
+  birthDate: Date | null;
+  images: { url: string; altText: string | null }[];
+};
 
 export default async function HomePage() {
   const [settings, homepage, videos, dogs, studs, litters, announcements, posts, testimonials, program] =
@@ -48,14 +57,13 @@ export default async function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="border-b border-mist bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-2 md:items-center md:py-28">
+      <section className="bg-bg">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2 md:items-center md:py-24">
           <div>
-            <p className="font-display text-lg italic text-brass">{settings.siteName}</p>
-            <h1 className="mt-4 font-display text-4xl leading-tight text-ink md:text-5xl">
+            <h1 className="font-display text-4xl font-semibold leading-[1.1] text-text md:text-5xl">
               {homepage.heroHeadline}
             </h1>
-            <p className="mt-6 max-w-prose text-base text-ink/70">
+            <p className="mt-6 max-w-prose text-lg leading-relaxed text-text/80">
               {homepage.heroSubtext}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
@@ -64,246 +72,186 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="registry-frame border border-mist bg-paperdim p-2">
+          <div className="registry-frame bg-surface p-2">
             {homepage.heroPhotoUrl ? (
               <Image
                 src={homepage.heroPhotoUrl}
-                alt={settings.siteName}
+                alt={`A dog from the ${settings.siteName} kennel`}
                 width={640}
                 height={800}
+                priority
                 className="aspect-[4/5] w-full object-cover"
               />
             ) : (
-              <div className="flex aspect-[4/5] items-center justify-center bg-pine/5 text-sm text-ink/40">
-                Featured kennel photo
+              <div className="flex aspect-[4/5] items-center justify-center text-sm text-text/70">
+                Add a hero photo in the admin homepage settings.
               </div>
             )}
           </div>
         </div>
       </section>
 
-      {/* FEATURED VIDEOS */}
+      {/* VIDEOS */}
       <VideoShowcase videos={videos} />
 
-      {/* FEATURED DOGS */}
+      {/* DOGS FOR SALE */}
       <section className="mx-auto max-w-6xl px-6 py-20">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="font-display text-3xl text-ink">Dogs for sale</h2>
-            <Link href="/dogs" className="text-sm text-brass hover:text-brasslight">
-              View all dogs
+        <SectionHead title="Dogs for sale" href="/dogs" linkLabel="View all dogs" />
+        {dogs.length === 0 ? (
+          <p className="mt-6 max-w-prose text-text/70">
+            No dogs are available right now. Join the waitlist below to hear about the next litter first.
+          </p>
+        ) : (
+          <Listings
+            items={dogs}
+            hrefBase="/dogs"
+            priceOf={(d) => formatPrice(d.priceCents)}
+          />
+        )}
+      </section>
+
+      {/* STUDS */}
+      <section className="bg-surface">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <SectionHead title="Available studs" href="/studs" linkLabel="View all studs" />
+          {studs.length === 0 ? (
+            <p className="mt-6 max-w-prose text-text/70">
+              Our stud roster is being updated. Get in touch and we’ll tell you who is available.
+            </p>
+          ) : (
+            <Listings
+              items={studs}
+              hrefBase="/studs"
+              priceOf={(s) => `${formatPrice(s.studFeeCents)} stud fee`}
+            />
+          )}
+        </div>
+      </section>
+
+      {/* BREEDING */}
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="grid gap-10 md:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 className="font-display text-3xl font-semibold text-text">Breeding services</h2>
+            <Link
+              href="/breeding"
+              className="mt-4 inline-flex min-h-11 items-center text-text underline decoration-line-strong underline-offset-4 transition-colors duration-200 hover:decoration-text"
+            >
+              How our program works
             </Link>
           </div>
-
-          {dogs.length === 0 ? (
-            <EmptyState message="New arrivals are on the way — check back soon, or join the waitlist for our next litter." />
-          ) : (
-            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {dogs.map((dog) => (
-                <Link
-                  key={dog.id}
-                  href={`/dogs/${dog.slug}`}
-                  className="group border-t-2 border-brass pt-4"
-                >
-                  <div className="aspect-[4/3] overflow-hidden bg-paperdim">
-                    {dog.images[0] ? (
-                      <Image
-                        src={dog.images[0].url}
-                        alt={dog.images[0].altText ?? dog.name}
-                        width={480}
-                        height={360}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center text-sm text-ink/30">
-                        Photo coming soon
-                      </div>
-                    )}
-                  </div>
-                  <p className="mt-4 font-display text-lg text-ink">{dog.name}</p>
-                  <p className="text-sm text-ink/60">
-                    {dog.breed} · {formatAge(dog.birthDate)}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-brass">{formatPrice(dog.priceCents)}</p>
-                </Link>
-              ))}
-            </div>
-          )}
-        </section>
-
-      {/* FEATURED STUDS */}
-      <section className="border-t border-mist bg-paperdim">
-          <div className="mx-auto max-w-6xl px-6 py-20">
-            <div className="flex items-end justify-between gap-4">
-              <h2 className="font-display text-3xl text-ink">Available studs</h2>
-              <Link href="/studs" className="text-sm text-brass hover:text-brasslight">
-                View all studs
-              </Link>
-            </div>
-
-            {studs.length === 0 ? (
-              <EmptyState message="Our stud roster is being updated. Reach out directly and we'll share what's available." />
-            ) : (
-              <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {studs.map((stud) => (
-                  <Link
-                    key={stud.id}
-                    href={`/studs/${stud.slug}`}
-                    className="group border-t-2 border-brass bg-paper pt-4"
-                  >
-                    <div className="aspect-[4/3] overflow-hidden bg-paperdim">
-                      {stud.images[0] ? (
-                        <Image
-                          src={stud.images[0].url}
-                          alt={stud.images[0].altText ?? stud.name}
-                          width={480}
-                          height={360}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center text-sm text-ink/30">
-                          Photo coming soon
-                        </div>
-                      )}
-                    </div>
-                    <p className="mt-4 font-display text-lg text-ink">{stud.name}</p>
-                    <p className="text-sm text-ink/60">
-                      {stud.breed} · {formatAge(stud.birthDate)}
-                    </p>
-                    <p className="mt-1 text-sm font-medium text-brass">
-                      {formatPrice(stud.studFeeCents)} stud fee
-                    </p>
-                  </Link>
-                ))}
-              </div>
+          <div>
+            {program && (
+              <h3 className="font-display text-2xl font-semibold text-text">
+                {tidyCase(program.title).replace(/\s+(x|•|·)\s+/i, " × ")}
+              </h3>
             )}
-          </div>
-        </section>
-
-      {/* BREEDING SERVICES */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className="font-display text-3xl text-ink">Breeding services</h2>
-          <div className="mt-6 grid gap-10 md:grid-cols-2 md:items-center">
-            <p className="max-w-prose text-ink/70">
+            <p className="mt-3 max-w-prose text-lg leading-relaxed text-text/80">
               {program?.summary ??
-                "We plan a limited number of litters each year around health clearances and temperament, not a calendar. Every pairing is chosen to improve on the last generation."}
+                "We plan a few litters each year around health clearances and temperament, not a calendar. Every pairing is chosen to improve on the last generation."}
             </p>
-            <div>
-              <Button href="/breeding" variant="secondary">Learn about our program</Button>
-            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-      {/* UPCOMING LITTERS */}
-      <section className="border-t border-mist bg-pine text-paper">
+      {/* LITTERS: only shown when one is planned */}
+      {litters.length > 0 && (
+        <section className="bg-pine text-paper">
           <div className="mx-auto max-w-6xl px-6 py-20">
-            <div className="flex items-end justify-between gap-4">
-              <h2 className="font-display text-3xl">Upcoming litters</h2>
-              <Link href="/litters" className="text-sm text-brasslight hover:text-brass">
-                View all litters
-              </Link>
-            </div>
-
-            {litters.length === 0 ? (
-              <p className="mt-8 max-w-prose text-paper/70">
-                Nothing planned at the moment — join the waitlist and we'll let you know as soon
-                as a litter is expected.
-              </p>
-            ) : (
-              <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                {litters.map((litter) => (
-                  <div key={litter.id} className="border-t-2 border-brasslight pt-4">
-                    <p className="font-display text-lg">
-                      {litter.sireName} × {litter.damName}
-                    </p>
-                    <p className="text-sm text-paper/70">{litter.breed}</p>
-                    <p className="mt-2 text-sm text-brasslight">
-                      Expected {formatDate(litter.expectedDate)}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            )}
+            <SectionHead title="Upcoming litters" href="/litters" linkLabel="View all litters" onDark />
+            <ul className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+              {litters.map((litter) => (
+                <li key={litter.id}>
+                  <p className="font-display text-xl font-semibold">
+                    {litter.sireName} × {litter.damName}
+                  </p>
+                  <p className="mt-1 text-paper/80">
+                    {tidyCase(litter.breed)}, expected {formatDate(litter.expectedDate)}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
+      )}
 
-      {/* ANNOUNCEMENTS + BLOG */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      {/* NEWS: only shown when something is published */}
+      {(announcements.length > 0 || posts.length > 0) && (
+        <section className="mx-auto max-w-6xl px-6 py-20">
           <div className="grid gap-16 md:grid-cols-2">
-            <div>
-              <div className="flex items-end justify-between gap-4">
-                <h2 className="font-display text-2xl text-ink">Latest announcements</h2>
-                <Link href="/announcements" className="text-sm text-brass hover:text-brasslight">
-                  All announcements
-                </Link>
-              </div>
-              {announcements.length === 0 ? (
-                <EmptyState message="Nothing posted yet — announcements will appear here." compact />
-              ) : (
-                <ul className="mt-6 space-y-5">
+            {announcements.length > 0 && (
+              <div>
+                <SectionHead title="Announcements" href="/announcements" linkLabel="All announcements" small />
+                <ul className="mt-6 space-y-6">
                   {announcements.map((a) => (
-                    <li key={a.id} className="border-b border-mist pb-5">
-                      <Link href={`/announcements/${a.slug}`} className="font-medium text-ink hover:text-brass">
+                    <li key={a.id}>
+                      <Link
+                        href={`/announcements/${a.slug}`}
+                        className="font-display text-lg font-semibold text-text underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:decoration-text"
+                      >
                         {a.title}
                       </Link>
-                      <p className="mt-1 text-sm text-ink/50">{formatDate(a.publishedAt)}</p>
+                      <p className="mt-1 text-sm text-text/70">{formatDate(a.publishedAt)}</p>
                     </li>
                   ))}
                 </ul>
-              )}
-            </div>
-
-            <div>
-              <div className="flex items-end justify-between gap-4">
-                <h2 className="font-display text-2xl text-ink">From the blog</h2>
-                <Link href="/blog" className="text-sm text-brass hover:text-brasslight">
-                  All posts
-                </Link>
               </div>
-              {posts.length === 0 ? (
-                <EmptyState message="Our first posts are on the way." compact />
-              ) : (
-                <ul className="mt-6 space-y-5">
+            )}
+            {posts.length > 0 && (
+              <div>
+                <SectionHead title="From the blog" href="/blog" linkLabel="All posts" small />
+                <ul className="mt-6 space-y-6">
                   {posts.map((post) => (
-                    <li key={post.id} className="border-b border-mist pb-5">
-                      <Link href={`/blog/${post.slug}`} className="font-medium text-ink hover:text-brass">
+                    <li key={post.id}>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="font-display text-lg font-semibold text-text underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:decoration-text"
+                      >
                         {post.title}
                       </Link>
-                      <p className="mt-1 text-sm text-ink/60">{post.excerpt}</p>
+                      {post.excerpt && <p className="mt-1 text-text/70">{post.excerpt}</p>}
                     </li>
                   ))}
                 </ul>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </section>
+      )}
 
       {/* TESTIMONIALS */}
       {testimonials.length > 0 && (
-        <section className="border-t border-mist bg-paperdim">
-            <div className="mx-auto max-w-6xl px-6 py-20">
-              <h2 className="font-display text-3xl text-ink">What families say</h2>
-              <div className="mt-8 grid gap-8 md:grid-cols-2">
-                {testimonials.map((t) => (
-                  <blockquote key={t.id} className="border-l-2 border-brass pl-6">
-                    <p className="font-display text-lg italic text-ink">"{t.quote}"</p>
-                    <footer className="mt-3 text-sm text-ink/60">
-                      {t.authorName}
-                      {t.location ? `, ${t.location}` : ""}
-                    </footer>
+        <section className="bg-surface">
+          <div className="mx-auto max-w-6xl px-6 py-20">
+            <h2 className="font-display text-3xl font-semibold text-text">What families say</h2>
+            <div className="mt-10 grid gap-12 md:grid-cols-2">
+              {testimonials.map((t) => (
+                <figure key={t.id}>
+                  <blockquote className="font-display text-xl leading-snug text-text [hanging-punctuation:first]">
+                    <span aria-hidden="true" className="-ml-[0.45em]">“</span>
+                    {t.quote}
+                    <span aria-hidden="true">”</span>
                   </blockquote>
-                ))}
-              </div>
+                  <figcaption className="mt-4 text-text/70">
+                    {t.authorName}
+                    {t.location ? `, ${t.location}` : ""}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
-          </section>
+          </div>
+        </section>
       )}
 
       {/* NEWSLETTER */}
-      <section className="border-t border-mist bg-ink text-paper">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-16 md:flex-row md:items-center md:justify-between">
+      <section className="bg-ink text-paper">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-2 md:items-end">
           <div>
-            <h2 className="font-display text-2xl">Stay ahead of new litters</h2>
-            <p className="mt-2 max-w-prose text-sm text-paper/70">
-              A short email when a litter is planned, born, or ready to go home — nothing else.
+            <h2 className="font-display text-3xl font-semibold">Hear about the next litter first</h2>
+            <p className="mt-3 max-w-prose text-paper/80">
+              {litters.length === 0
+                ? "No litters are planned right now. We send one short email when a litter is planned, when it’s born, and when the puppies are ready to go home."
+                : "One short email when a litter is planned, when it’s born, and when the puppies are ready to go home."}
             </p>
           </div>
           <NewsletterForm />
@@ -311,14 +259,18 @@ export default async function HomePage() {
       </section>
 
       {/* CONTACT */}
-      <section className="border-t border-mist bg-paper">
-        <div className="mx-auto max-w-6xl px-6 py-20 text-center">
-          <h2 className="font-display text-3xl text-ink">Questions about a dog, stud, or litter?</h2>
-          <p className="mx-auto mt-3 max-w-prose text-ink/70">
-            Send us a message and we'll get back to you within a day or two.
-          </p>
-          <div className="mt-8 flex justify-center">
-            <Button href="/contact">Contact us</Button>
+      <section className="bg-bg">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-20 md:grid-cols-2 md:items-center">
+          <h2 className="font-display text-3xl font-semibold text-text">
+            Questions about a dog, stud or litter?
+          </h2>
+          <div>
+            <p className="max-w-prose text-lg text-text/80">
+              Send us a message and we’ll reply within two days.
+            </p>
+            <div className="mt-6">
+              <Button href="/contact" variant="secondary">Send a message</Button>
+            </div>
           </div>
         </div>
       </section>
@@ -326,10 +278,96 @@ export default async function HomePage() {
   );
 }
 
-function EmptyState({ message, compact = false }: { message: string; compact?: boolean }) {
+function SectionHead({
+  title,
+  href,
+  linkLabel,
+  onDark = false,
+  small = false
+}: {
+  title: string;
+  href: string;
+  linkLabel: string;
+  onDark?: boolean;
+  small?: boolean;
+}) {
   return (
-    <div className={`border border-dashed border-mist text-ink/50 ${compact ? "mt-6 p-6 text-sm" : "mt-8 p-12 text-center"}`}>
-      {message}
+    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <h2 className={`font-display font-semibold ${small ? "text-2xl" : "text-3xl"} ${onDark ? "" : "text-text"}`}>
+        {title}
+      </h2>
+      <Link
+        href={href}
+        className={`inline-flex min-h-11 items-center underline underline-offset-4 transition-colors duration-200 ${
+          onDark
+            ? "text-on-dark-accent decoration-on-dark-accent/50 hover:decoration-on-dark-accent"
+            : "text-text decoration-line-strong hover:decoration-text"
+        }`}
+      >
+        {linkLabel}
+      </Link>
     </div>
   );
+}
+
+/** One listing gets a wide feature layout; two or more sit in a grid. */
+function Listings<T extends Listing>({
+  items,
+  hrefBase,
+  priceOf
+}: {
+  items: T[];
+  hrefBase: string;
+  priceOf: (item: T) => string;
+}) {
+  const single = items.length === 1;
+  return (
+    <div className={single ? "mt-8" : "mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3"}>
+      {items.map((item) => {
+        const name = tidyCase(item.name);
+        const image = item.images[0];
+        return (
+          <Link
+            key={item.id}
+            href={`${hrefBase}/${item.slug}`}
+            className={`group block ${single ? "grid gap-8 md:grid-cols-[3fr_2fr] md:items-end" : ""}`}
+          >
+            <div className="aspect-[4/3] overflow-hidden bg-surface">
+              {image ? (
+                <Image
+                  src={image.url}
+                  alt={looksLikeHash(image.altText) ? `${name}, ${tidyCase(item.breed)}` : image.altText!}
+                  width={single ? 800 : 480}
+                  height={single ? 600 : 360}
+                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center text-sm text-text/70">
+                  Photo coming soon
+                </div>
+              )}
+            </div>
+            <div className={single ? "" : "mt-4"}>
+              <p
+                className={`font-display font-semibold text-text underline decoration-transparent underline-offset-4 transition-colors duration-200 group-hover:decoration-text ${
+                  single ? "text-3xl" : "text-xl"
+                }`}
+              >
+                {name}
+              </p>
+              <p className="mt-1 text-text/70">
+                {tidyCase(item.breed)}, {formatAgeLong(item.birthDate)}
+              </p>
+              <p className={`mt-2 font-bold tabular-nums text-text ${single ? "text-xl" : ""}`}>{priceOf(item)}</p>
+            </div>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Uploads without alt text were saved with the file hash as alt; treat those as missing. */
+function looksLikeHash(alt?: string | null) {
+  return !alt || /^[0-9a-f]{16,}$/i.test(alt.trim());
 }

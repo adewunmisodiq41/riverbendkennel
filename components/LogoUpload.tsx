@@ -60,11 +60,11 @@ export default function LogoUpload({
           }`}
         >
           {status === "uploading" ? (
-            <span className="text-ink/40">Uploading…</span>
+            <span className="text-ink/70">Uploading…</span>
           ) : url ? (
             <Image src={url} alt="" width={96} height={96} className="h-full w-full object-contain p-2" />
           ) : (
-            <span className="text-ink/40">Drop or click</span>
+            <span className="text-ink/70">Drop or click</span>
           )}
         </div>
 
@@ -77,7 +77,7 @@ export default function LogoUpload({
             {url ? "Replace" : "Upload"}
           </button>
           {url && (
-            <button type="button" onClick={() => setUrl("")} className="ml-4 text-ink/40 hover:text-red-600">
+            <button type="button" onClick={() => setUrl("")} className="ml-4 text-ink/70 hover:text-red-600">
               Remove
             </button>
           )}

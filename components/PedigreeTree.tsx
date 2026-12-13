@@ -63,10 +63,10 @@ function Cell({
       {entry ? (
         <>
           <p className={`font-display ${isRoot ? "text-lg" : "text-sm"} text-ink`}>{entry.displayName}</p>
-          {entry.titles && <p className="mt-0.5 text-xs text-ink/50">{entry.titles}</p>}
+          {entry.titles && <p className="mt-0.5 text-xs text-ink/70">{entry.titles}</p>}
         </>
       ) : (
-        <p className="text-xs text-ink/30">Unknown</p>
+        <p className="text-xs text-ink/70">Unknown</p>
       )}
     </div>
   );

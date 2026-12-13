@@ -1,49 +1,65 @@
 import InquiryForm from "@/components/InquiryForm";
 import { getSettings } from "@/lib/actions/settings";
+import { CONTACT } from "@/lib/contact";
 
 export const metadata = { title: "Contact us" };
 
+const linkClass =
+  "inline-flex min-h-11 items-center text-text underline decoration-line-strong underline-offset-4 transition-colors duration-200 hover:decoration-text";
+
 export default async function ContactPage() {
   const settings = await getSettings();
+  const socials = [
+    CONTACT.instagram && { href: CONTACT.instagram, label: "Instagram" },
+    CONTACT.facebook && { href: CONTACT.facebook, label: "Facebook" }
+  ].filter(Boolean) as { href: string; label: string }[];
 
   return (
     <section className="mx-auto max-w-5xl px-6 py-16">
-      <h1 className="font-display text-4xl text-ink">Contact us</h1>
-      <p className="mt-2 max-w-prose text-ink/60">
-        Questions about a dog, a stud, or our breeding program — send us a message and we'll
-        reply within a day or two.
+      <h1 className="font-display text-4xl font-semibold text-text">Contact us</h1>
+      <p className="mt-3 max-w-prose text-lg text-text/80">
+        Ask about a dog, a stud or our breeding program. We reply within two days.
       </p>
 
-      <div className="mt-10 grid gap-12 md:grid-cols-[1.3fr,1fr]">
+      <div className="mt-12 grid gap-16 md:grid-cols-[1.3fr,1fr]">
         <div>
           <InquiryForm type="GENERAL" subjectLabel={settings.siteName} />
         </div>
 
-        <div className="space-y-8 border-t border-mist pt-8 md:border-t-0 md:border-l md:pl-12 md:pt-0">
-          <div>
-            <p className="text-sm font-medium text-ink">Phone</p>
-            <a href="tel:+15555550123" className="text-ink/70 hover:text-brass">
-              (555) 555-0123
-            </a>
-          </div>
-          <div>
-            <p className="text-sm font-medium text-ink">Email</p>
-            <a href="mailto:hello@riverbendkennel.com" className="text-ink/70 hover:text-brass">
-              hello@riverbendkennel.com
-            </a>
-          </div>
-          <div>
-            <p className="text-sm font-medium text-ink">Location</p>
-            <p className="text-ink/70">Rural Route 4, Millbrook</p>
-            <p className="text-ink/70">Open by appointment</p>
-          </div>
-          <div>
-            <p className="text-sm font-medium text-ink">Follow along</p>
-            <div className="mt-1 flex gap-4">
-              <a href="#" className="text-ink/70 hover:text-brass">Instagram</a>
-              <a href="#" className="text-ink/70 hover:text-brass">Facebook</a>
+        <div className="space-y-8 bg-surface p-8 md:self-start">
+          {CONTACT.phone && CONTACT.phoneHref && (
+            <div>
+              <p className="font-bold text-text">Phone</p>
+              <a href={CONTACT.phoneHref} className={linkClass}>
+                {CONTACT.phone}
+              </a>
             </div>
+          )}
+          {CONTACT.email && (
+            <div>
+              <p className="font-bold text-text">Email</p>
+              <a href={`mailto:${CONTACT.email}`} className={linkClass}>
+                {CONTACT.email}
+              </a>
+            </div>
+          )}
+          <div>
+            <p className="font-bold text-text">Visits</p>
+            {CONTACT.area && <p className="text-text/80">{CONTACT.area}</p>}
+            <p className="text-text/80">By appointment. Use the form to arrange a time.</p>
           </div>
+          {socials.length > 0 && (
+            <div>
+              <p className="font-bold text-text">Follow along</p>
+              <div className="flex gap-6">
+                {socials.map((s) => (
+                  <a key={s.label} href={s.href} className={linkClass} rel="noopener">
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

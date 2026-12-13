@@ -17,14 +17,27 @@ html {
   }
 }
 
+@layer base {
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a, button, [role="button"], summary, label[for], select {
+    cursor: pointer;
+  }
+}
+
 body {
-  background-color: #F6F2E9;
-  color: #1C2418;
+  background-color: theme("colors.bg");
+  color: theme("colors.text");
 }
 
 ::selection {
-  background-color: #A9812C;
-  color: #F6F2E9;
+  background-color: theme("colors.on-dark-accent");
+  color: theme("colors.text");
 }
 
 /* Registry-mark frame used on the hero and section dividers, evoking a
@@ -38,7 +51,7 @@ body {
   position: absolute;
   width: 22px;
   height: 22px;
-  border-color: #A9812C;
+  border-color: theme("colors.accent");
   top: -1px;
 }
 .registry-frame::before {
@@ -56,10 +69,21 @@ body {
   opacity: 0;
 }
 .reveal-on-scroll.is-visible {
-  animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: reveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+  }
 }
 
+/* Focus ring: ink on light grounds (14.59:1), pale sage on ink and pine
+   sections (9.98:1 / 6.91:1). */
 :focus-visible {
-  outline: 2px solid #A9812C;
-  outline-offset: 2px;
+  outline: 2px solid theme("colors.text");
+  outline-offset: 3px;
+}
+.bg-ink :focus-visible,
+.bg-pine :focus-visible {
+  outline-color: theme("colors.on-dark-accent");
 }

@@ -20,7 +20,7 @@ export default async function AdminBlogPage() {
       </div>
 
       {posts.length === 0 ? (
-        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/60">
+        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/70">
           No posts yet.{" "}
           <Link href="/admin/blog/new" className="text-brass hover:text-brasslight">
             Write your first one
@@ -35,7 +35,7 @@ export default async function AdminBlogPage() {
                 <p className="font-medium text-ink">
                   {p.title} {p.isFeatured && <span className="ml-2 text-xs text-brass">Featured</span>}
                 </p>
-                <p className="text-sm text-ink/50">
+                <p className="text-sm text-ink/70">
                   {p.category?.name ?? "Uncategorized"} · {p.isPublished ? "Published" : "Draft"}
                 </p>
               </div>
@@ -44,7 +44,7 @@ export default async function AdminBlogPage() {
                   Edit
                 </Link>
                 <form action={deleteBlogPost.bind(null, p.id)}>
-                  <button type="submit" className="text-ink/40 hover:text-red-600">
+                  <button type="submit" className="text-ink/70 hover:text-red-600">
                     Delete
                   </button>
                 </form>

@@ -34,7 +34,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
   return (
     <section className="mx-auto max-w-5xl px-6 py-16">
       <h1 className="font-display text-4xl text-ink">Blog</h1>
-      <p className="mt-2 text-ink/60">Notes from the kennel on breeding, health, and raising puppies.</p>
+      <p className="mt-2 text-ink/70">Notes from the kennel on breeding, health, and raising puppies.</p>
 
       <div className="mt-8 flex flex-col gap-3 border-y border-mist py-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2">
@@ -74,29 +74,28 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
       {featured && (
         <Link
           href={`/blog/${featured.slug}`}
-          className="mt-10 flex flex-col gap-4 border-t-2 border-brass pt-6 md:flex-row"
+          className="mt-10 flex flex-col gap-4 pt-6 md:flex-row"
         >
           <div className="md:w-1/2">
-            <p className="text-xs uppercase tracking-wide text-brass">Featured</p>
-            <h2 className="mt-2 font-display text-2xl text-ink">{featured.title}</h2>
+            <h2 className="font-display text-2xl text-ink">{featured.title}</h2>
             <p className="mt-2 text-ink/70">{featured.excerpt}</p>
-            <p className="mt-3 text-sm text-ink/50">{formatDate(featured.publishedAt)}</p>
+            <p className="mt-3 text-sm text-ink/70">{formatDate(featured.publishedAt)}</p>
           </div>
         </Link>
       )}
 
       {listedPosts.length === 0 ? (
-        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/50">
+        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/70">
           {q ? `No articles match "${q}".` : "No articles here yet — check back soon."}
         </div>
       ) : (
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {listedPosts.map((post) => (
-            <Link key={post.id} href={`/blog/${post.slug}`} className="border-t-2 border-mist pt-4 hover:border-brass">
-              {post.category && <p className="text-xs uppercase tracking-wide text-brass">{post.category.name}</p>}
+            <Link key={post.id} href={`/blog/${post.slug}`} className="group pt-4">
+              {post.category && <p className="text-sm text-text/70">Filed under {post.category.name}</p>}
               <h3 className="mt-2 font-display text-lg text-ink">{post.title}</h3>
-              <p className="mt-2 text-sm text-ink/60 line-clamp-3">{post.excerpt}</p>
-              <p className="mt-3 text-xs text-ink/40">{formatDate(post.publishedAt)}</p>
+              <p className="mt-2 text-sm text-ink/70 line-clamp-3">{post.excerpt}</p>
+              <p className="mt-3 text-xs text-ink/70">{formatDate(post.publishedAt)}</p>
             </Link>
           ))}
         </div>

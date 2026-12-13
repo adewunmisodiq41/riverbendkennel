@@ -18,7 +18,7 @@ export default async function AnnouncementDetailPage({ params }: { params: { slu
         ← All announcements
       </Link>
       <h1 className="mt-4 font-display text-4xl text-ink">{announcement.title}</h1>
-      <p className="mt-2 text-sm text-ink/50">{formatDate(announcement.publishedAt)}</p>
+      <p className="mt-2 text-sm text-ink/70">{formatDate(announcement.publishedAt)}</p>
       <div className="mt-8 max-w-none whitespace-pre-line leading-relaxed text-ink/80">
         {announcement.body}
       </div>

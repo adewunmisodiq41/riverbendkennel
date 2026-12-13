@@ -53,12 +53,10 @@ export default function VideoShowcase({ videos }: { videos: VideoData[] }) {
   if (videos.length === 0) return null;
 
   return (
-    <section className="border-b border-mist bg-paper">
+    <section className="bg-surface">
       <div className="mx-auto max-w-6xl px-6 py-20">
-        <h2 className="font-display text-3xl text-ink">See Our Kennel</h2>
-        <p className="mt-2 max-w-prose text-ink/60">
-          A quick look at daily life here — hover to watch, or scroll on mobile.
-        </p>
+        <h2 className="font-display text-3xl font-semibold text-text">Around the kennel</h2>
+        <p className="mt-3 max-w-prose text-text/80">Short clips of the dogs, sound off.</p>
 
         <div ref={scrollRef} className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4">
           {videos.map((video) => (

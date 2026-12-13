@@ -13,7 +13,7 @@ export default async function AdminWaitlistPage() {
       <h1 className="font-display text-3xl text-ink">Waitlist</h1>
 
       {entries.length === 0 ? (
-        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/60">
+        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/70">
           No signups yet.
         </div>
       ) : (
@@ -22,18 +22,18 @@ export default async function AdminWaitlistPage() {
             <li key={e.id} className="flex items-start justify-between gap-4 px-6 py-4">
               <div>
                 <p className="font-medium text-ink">{e.name}</p>
-                <p className="text-sm text-ink/60">
+                <p className="text-sm text-ink/70">
                   {e.email}
                   {e.phone ? ` · ${e.phone}` : ""}
                 </p>
-                <p className="mt-1 text-sm text-ink/50">
+                <p className="mt-1 text-sm text-ink/70">
                   {e.litter ? `Interested in: ${e.litter.sireName} × ${e.litter.damName}` : "General waitlist"} ·{" "}
                   {formatDate(e.createdAt)}
                 </p>
                 {e.notes && <p className="mt-2 text-sm text-ink/70">{e.notes}</p>}
               </div>
               <form action={deleteWaitlistEntry.bind(null, e.id)}>
-                <button type="submit" className="shrink-0 text-sm text-ink/40 hover:text-red-600">
+                <button type="submit" className="shrink-0 text-sm text-ink/70 hover:text-red-600">
                   Remove
                 </button>
               </form>

@@ -15,7 +15,7 @@ export default async function AdminBreedingPage() {
       </div>
 
       {programs.length === 0 ? (
-        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/60">
+        <div className="mt-8 border border-dashed border-mist bg-paper p-10 text-center text-sm text-ink/70">
           Nothing here yet.{" "}
           <Link href="/admin/breeding/new" className="text-brass hover:text-brasslight">
             Add your first pairing or program
@@ -30,14 +30,14 @@ export default async function AdminBreedingPage() {
                 <p className="font-medium text-ink">
                   {p.title} {p.isFeatured && <span className="ml-2 text-xs text-brass">Featured</span>}
                 </p>
-                <p className="text-sm text-ink/50">{p.publishedAt ? "Published" : "Draft"}</p>
+                <p className="text-sm text-ink/70">{p.publishedAt ? "Published" : "Draft"}</p>
               </div>
               <div className="flex items-center gap-4 text-sm">
                 <Link href={`/admin/breeding/${p.id}/edit`} className="text-brass hover:text-brasslight">
                   Edit
                 </Link>
                 <form action={deleteBreedingProgram.bind(null, p.id)}>
-                  <button type="submit" className="text-ink/40 hover:text-red-600">
+                  <button type="submit" className="text-ink/70 hover:text-red-600">
                     Delete
                   </button>
                 </form>

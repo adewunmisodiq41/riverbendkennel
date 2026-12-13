@@ -99,7 +99,7 @@ export default function ImageUrlFields({
         }`}
       >
         <p className="text-ink/70">Drag photos here, or click to browse</p>
-        <p className="mt-1 text-xs text-ink/40">JPG, PNG, WEBP, or GIF — up to 4MB each</p>
+        <p className="mt-1 text-xs text-ink/70">JPG, PNG, WEBP, or GIF — up to 4MB each</p>
         <input
           ref={fileInputRef}
           type="file"
@@ -116,7 +116,7 @@ export default function ImageUrlFields({
             <div key={i} className="relative border border-mist bg-white p-2">
               <div className="aspect-square overflow-hidden bg-paperdim">
                 {row.status === "uploading" && (
-                  <div className="flex h-full items-center justify-center text-xs text-ink/40">
+                  <div className="flex h-full items-center justify-center text-xs text-ink/70">
                     Uploading…
                   </div>
                 )}

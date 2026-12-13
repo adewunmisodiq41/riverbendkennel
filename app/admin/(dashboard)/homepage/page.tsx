@@ -7,7 +7,7 @@ export default async function AdminHomepagePage() {
   return (
     <div>
       <h1 className="font-display text-3xl text-ink">Homepage content</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/70">
         Edit the hero headline, subtext, and photo shown at the top of your homepage.
       </p>
 

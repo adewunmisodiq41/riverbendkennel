@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Field, inputClass, submitClass } from "@/components/Field";
 
 export default function WaitlistForm({ litterId, compact = false }: { litterId?: string; compact?: boolean }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", notes: "" });
@@ -24,60 +25,81 @@ export default function WaitlistForm({ litterId, compact = false }: { litterId?:
 
   if (status === "done") {
     return (
-      <p className="text-sm text-brass">
-        You're on the list — we'll email you at {form.email} with updates.
+      <p role="status" className="text-text">
+        You’re on the list. We’ll email {form.email} when there’s news.
       </p>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className={compact ? "space-y-2" : "space-y-3"}>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <input
-          type="text"
-          required
-          placeholder="Your name"
-          value={form.name}
-          onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-          className={inputClass}
-        />
-        <input
-          type="email"
-          required
-          placeholder="Email"
-          value={form.email}
-          onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-          className={inputClass}
-        />
+    <form onSubmit={handleSubmit} className={compact ? "space-y-3" : "space-y-5"}>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Your name">
+          {(id) => (
+            <input
+              id={id}
+              type="text"
+              required
+              autoComplete="name"
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+              className={inputClass}
+            />
+          )}
+        </Field>
+        <Field label="Email">
+          {(id) => (
+            <input
+              id={id}
+              type="email"
+              required
+              autoComplete="email"
+              inputMode="email"
+              placeholder="name@example.com"
+              value={form.email}
+              onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+              className={inputClass}
+            />
+          )}
+        </Field>
       </div>
       {!compact && (
         <>
-          <input
-            type="tel"
-            placeholder="Phone (optional)"
-            value={form.phone}
-            onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-            className={inputClass}
-          />
-          <textarea
-            placeholder="Anything you'd like us to know (optional)"
-            rows={2}
-            value={form.notes}
-            onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
-            className={inputClass}
-          />
+          <Field label="Phone" optional>
+            {(id) => (
+              <input
+                id={id}
+                type="tel"
+                autoComplete="tel"
+                inputMode="tel"
+                value={form.phone}
+                onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                className={inputClass}
+              />
+            )}
+          </Field>
+          <Field label="Anything we should know" optional>
+            {(id) => (
+              <textarea
+                id={id}
+                rows={3}
+                value={form.notes}
+                onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
+                className={inputClass}
+              />
+            )}
+          </Field>
         </>
       )}
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="bg-pine px-5 py-2 text-sm font-medium text-paper transition-colors hover:bg-ink disabled:opacity-60"
-      >
+      <button type="submit" disabled={status === "sending"} className={submitClass}>
         {status === "sending" ? "Joining…" : "Join the waitlist"}
       </button>
-      {status === "error" && <p className="text-sm text-red-600">Something went wrong — please try again.</p>}
+      {status === "error" && (
+        <p role="alert" className="text-sm font-bold text-red-700">
+          You weren’t added. Check your connection and try again; your details are still here.
+        </p>
+      )}
     </form>
   );
 }
 
-const inputClass = "w-full border border-mist bg-white px-3 py-2 text-sm text-ink focus:border-brass";

@@ -2,13 +2,12 @@ import Link from "next/link";
 
 type Variant = "primary" | "secondary" | "ghost";
 
+// primary: the one main action per screen (accent ground, 10.11:1 text).
+// secondary: everything else; line-strong border clears 3:1.
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-pine text-paper hover:bg-ink transition-colors duration-200",
-  secondary:
-    "bg-transparent text-ink border border-ink/30 hover:border-brass hover:text-brass transition-colors duration-200",
-  ghost:
-    "bg-transparent text-brass hover:text-brasslight transition-colors duration-200 underline underline-offset-4"
+  primary: "bg-accent text-paper hover:bg-ink",
+  secondary: "bg-transparent text-text border border-line-strong hover:border-text hover:bg-surface",
+  ghost: "bg-transparent text-text underline decoration-line-strong underline-offset-4 hover:decoration-text"
 };
 
 export default function Button({
@@ -24,7 +23,7 @@ export default function Button({
   type?: "button" | "submit";
   onClick?: () => void;
 }) {
-  const classes = `inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide ${variantClasses[variant]}`;
+  const classes = `inline-flex min-h-11 items-center justify-center px-6 py-3 font-bold transition-colors duration-200 active:translate-y-px ${variantClasses[variant]}`;
 
   if (href) {
     return (

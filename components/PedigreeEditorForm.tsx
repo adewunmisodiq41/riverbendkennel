@@ -28,7 +28,7 @@ export default function PedigreeEditorForm({
   return (
     <form action={action} className="space-y-8">
       <div>
-        <p className="text-sm text-ink/50">Subject</p>
+        <p className="text-sm text-ink/70">Subject</p>
         <p className="font-display text-lg text-ink">{subjectName}</p>
         <Field label="Titles (optional)">
           <input name="rootTitles" defaultValue={existing?.titles ?? ""} className={inputClass} />
@@ -79,7 +79,7 @@ function PersonFields({
 }) {
   return (
     <fieldset className="border border-mist p-4">
-      <legend className="px-1 text-xs uppercase tracking-wide text-ink/50">{label}</legend>
+      <legend className="px-1 text-xs uppercase tracking-wide text-ink/70">{label}</legend>
       <Field label="Name">
         <input name={`${prefix}Name`} defaultValue={entry?.displayName ?? ""} className={inputClass} />
       </Field>
@@ -100,7 +100,7 @@ const inputClass = "mt-1 w-full border border-mist bg-white px-3 py-2 text-sm te
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="mt-2 block first:mt-0">
-      <span className="text-xs text-ink/60">{label}</span>
+      <span className="text-xs text-ink/70">{label}</span>
       {children}
     </label>
   );

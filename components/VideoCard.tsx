@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { tidyCase } from "@/lib/format";
 
 type VideoData = {
   id: string;
@@ -56,7 +57,7 @@ export default function VideoCard({
       onMouseEnter={hoverCapable ? onPlay : undefined}
       onMouseLeave={hoverCapable ? onStop : undefined}
       onClick={handleTap}
-      className="group relative w-64 shrink-0 cursor-pointer snap-start overflow-hidden rounded-2xl border border-mist bg-paperdim transition-transform duration-300 hover:scale-[1.02] sm:w-72"
+      className="group relative w-64 shrink-0 cursor-pointer snap-start overflow-hidden bg-bg sm:w-72"
     >
       <div className="relative aspect-[9/16] w-full overflow-hidden bg-ink/10">
         <video
@@ -71,24 +72,26 @@ export default function VideoCard({
         />
 
         {!isPlaying && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/10">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-ink/70 text-paper transition-transform duration-300 group-hover:scale-110">
-              ▶
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-ink/80 text-paper transition-opacity duration-200 group-hover:opacity-0">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                <path d="M5 3.5v11l9-5.5-9-5.5z" />
+              </svg>
             </div>
           </div>
         )}
 
         {video.durationSeconds != null && (
-          <span className="absolute bottom-2 right-2 rounded bg-ink/80 px-1.5 py-0.5 text-xs text-paper">
+          <span className="absolute bottom-2 right-2 bg-ink/85 px-1.5 py-0.5 text-xs tabular-nums text-paper">
             {formatDuration(video.durationSeconds)}
           </span>
         )}
       </div>
 
       <div className="p-4">
-        <p className="font-display text-base text-ink">{video.title}</p>
+        <p className="font-display text-lg font-semibold text-text">{tidyCase(video.title)}</p>
         {video.description && (
-          <p className="mt-1 line-clamp-2 text-sm text-ink/60">{video.description}</p>
+          <p className="mt-1 line-clamp-2 text-sm text-ink/70">{video.description}</p>
         )}
       </div>
     </div>

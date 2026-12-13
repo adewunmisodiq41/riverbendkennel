@@ -14,12 +14,12 @@ export default async function PedigreeIndexPage() {
   return (
     <section className="mx-auto max-w-3xl px-6 py-16">
       <h1 className="font-display text-4xl text-ink">Pedigree</h1>
-      <p className="mt-3 max-w-prose text-ink/60">
+      <p className="mt-3 max-w-prose text-ink/70">
         Family trees for our dogs and studs — parents and grandparents, with titles where earned.
       </p>
 
       {entries.length === 0 ? (
-        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/50">
+        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/70">
           Pedigree charts are being added — check back soon, or visit a specific dog or stud's
           profile for what's available now.
         </div>
@@ -29,7 +29,7 @@ export default async function PedigreeIndexPage() {
             <li key={e.slug} className="flex items-center justify-between px-6 py-4">
               <div>
                 <p className="font-medium text-ink">{e.name}</p>
-                <p className="text-sm text-ink/50">{e.breed}</p>
+                <p className="text-sm text-ink/70">{e.breed}</p>
               </div>
               <Link href={`/pedigree/${e.slug}`} className="text-sm text-brass hover:text-brasslight">
                 View family tree

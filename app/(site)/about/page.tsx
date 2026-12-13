@@ -25,7 +25,7 @@ export default async function AboutPage() {
       {about?.body ? (
         <div className="mt-8 whitespace-pre-line leading-relaxed text-ink/80">{about.body}</div>
       ) : (
-        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/50">
+        <div className="mt-10 border border-dashed border-mist p-12 text-center text-ink/70">
           Our story is coming soon.
         </div>
       )}
